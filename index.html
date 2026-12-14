@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>T9 OFFICIAL FAN COMPANION</title>
+  <link rel="manifest" href="./manifest.json">
 
   <!-- Google Fonts: Cinzel, Cormorant Garamond, Shippori Mincho, Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,6 +104,16 @@
       min-height: 100dvh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     body {
@@ -246,8 +257,8 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      height: var(--header-h);
-      padding: 0 18px;
+      height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 18px 0;
       background: color-mix(in srgb, var(--bg-app) 86%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -363,7 +374,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 430px;
-      height: var(--nav-h);
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
       background: color-mix(in srgb, var(--bg-app) 94%, transparent);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -1843,30 +1854,7 @@
 
   <script>
     /* ==========================================================================
-       1. DYNAMIC PWA MANIFEST REGISTRATION
-    ========================================================================== */
-    (function registerManifest() {
-      try {
-        const iconHref = document.getElementById('app-favicon').href;
-        const manifest = {
-          name: 'T9 OFFICIAL FAN COMPANION',
-          short_name: 'T9 COMPANION',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#0B132B',
-          theme_color: '#0B132B',
-          icons: [{ src: iconHref, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (e) {}
-    })();
-
-    /* ==========================================================================
-       2. CONSTANTS, INDEXEDDB & CURATED MEDIA DATASETS
+       1. CONSTANTS, INDEXEDDB & CURATED MEDIA DATASETS
     ========================================================================== */
     const STORAGE_KEY = 't9_companion_final_state';
     const DB_NAME = 'T9CompanionFinalDB';
@@ -2985,6 +2973,15 @@
         openDailyWordModal();
       }
     });
+
+    /* ==========================================================================
+       11. SERVICE WORKER REGISTRATION (PWA STANDALONE SUPPORT)
+    ========================================================================== */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
