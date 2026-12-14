@@ -1,0 +1,32 @@
+{
+  "updatedAt": "2026-12-14",
+  "works": [
+    {
+      "id": "hakone-2026",
+      "title": "俺たちの箱根駅伝",
+      "year": "2026",
+      "category": "連続ドラマ",
+      "role": "主演（日テレ系）",
+      "platforms": ["Hulu", "Netflix", "TVer"],
+      "note": "池井戸潤原作。Huluではディレクターズカット版も配信。"
+    },
+    {
+      "id": "shojiki-movie-2026",
+      "title": "映画『正直不動産』",
+      "year": "2026",
+      "category": "劇場映画",
+      "role": "永瀬財地 役",
+      "platforms": ["Prime Video"],
+      "note": "2026年12月よりPrime Video独占見放題配信。"
+    },
+    {
+      "id": "drops-of-god-s2",
+      "title": "神の雫 / Drops of God シーズン2",
+      "year": "2026",
+      "category": "海外ドラマ",
+      "role": "遠峰一青 役",
+      "platforms": ["Hulu"],
+      "note": "日仏米共同制作の国際ドラマ続編（全8話・Hulu国内独占）。"
+    }
+  ]
+}
